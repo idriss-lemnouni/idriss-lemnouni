@@ -109,7 +109,7 @@ A data platform for 100 agricultural parcels across Al Haouz province, Morocco. 
 
 ## Background
 
-| Period | |
+| Period | Study and work |
 | --- | --- |
 | 2026–2027 | **IAV Hassan II**, Rabat · Engineering programme, year 3: Data Science Applied to Agriculture. Degree expected in 2027. |
 | 2025–2026 | IAV Hassan II · Year 2: Data Science |
@@ -124,7 +124,12 @@ Arabic (native) · French (B2, DELF) · English (C1)
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="metrics/isocalendar.svg" width="100%" alt="Isometric calendar of public contributions over the last year, with streak and daily average"></td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="metrics/isocalendar-dark.svg">
+  <img src="metrics/isocalendar-light.svg" width="100%" alt="Isometric calendar of public contributions over the last year, with streak and daily average">
+</picture>
+</td>
 <td width="50%" valign="top">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="metrics/languages-dark.svg">

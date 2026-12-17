@@ -4,6 +4,7 @@ name: GitHub metrics
 # - Contribution calendar: lowlighter/metrics. It reads the METRICS_TOKEN secret when present (a
 #   classic token with no scopes; it lets the calendar count private contributions if the profile
 #   setting allows it) and falls back to the repository token, which sees public contributions.
+#   scripts/recolor_calendar.py then writes light and dark copies in the README palette.
 # - Languages: scripts/languages.py over the public REST API, drawn in the README palette. The
 #   repository token is enough because every repository it reads is public.
 on:
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/metrics.yml", "scripts/languages.py"]
+    paths: [".github/workflows/metrics.yml", "scripts/**"]
 
 permissions:
   contents: write
@@ -42,20 +43,23 @@ jobs:
       - name: Check out the profile
         uses: actions/checkout@v4
 
+      - name: Calendar in the profile palette
+        run: python3 scripts/recolor_calendar.py
+
       - name: Languages panel
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/languages.py "${{ github.repository_owner }}"
 
-      - name: Commit the languages panel
+      - name: Commit the themed images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add metrics/languages-light.svg metrics/languages-dark.svg
+          git add metrics/languages-light.svg metrics/languages-dark.svg metrics/isocalendar-light.svg metrics/isocalendar-dark.svg
           if git diff --cached --quiet; then
-            echo "Languages unchanged"
+            echo "Images unchanged"
           else
-            git commit -m "chore(metrics): update languages panel"
+            git commit -m "chore(metrics): update themed calendar and languages panel"
             git pull --rebase --quiet origin main
             git push origin HEAD:main
           fi
