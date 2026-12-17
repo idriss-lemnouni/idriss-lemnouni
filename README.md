@@ -1,96 +1,141 @@
-<h1>
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero/hero-static.svg">
-    <img src="assets/hero/hero.svg" width="1000" alt="Idriss Lemnouni — AI and Data Science, Computer Vision, Geospatial Intelligence">
-  </picture>
-</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
+  <img src="assets/hero/hero-light.svg" width="100%" alt="Idriss Lemnouni, agricultural engineering student in applied data science. Map of Al Haouz province with 100 monitored parcels over kriged October 2026 land surface temperature.">
+</picture>
 
-I'm a final-year agricultural engineering student at IAV Hassan II in Rabat, Morocco, specializing in applied data science. I build machine learning and computer vision benchmarks, process satellite imagery, and turn data and models into reproducible pipelines and local tools. My agronomy training shapes how I choose evaluation splits, interpret field and satellite data, and decide what a result can support.
+I'm a final-year agricultural engineering student at IAV Hassan II in Rabat, specializing in applied data science. I build data pipelines and models for crops, water and land: streaming sensor data through Kafka and Spark, processing Sentinel-2 and MODIS imagery, training and auditing computer vision and forecasting models, and mapping the results. My agronomy training decides how I split data, which baseline a model must beat, and what a result can support.
 
-[Selected work](#selected-work) · [All repositories](https://github.com/idriss-lemnouni?tab=repositories) · [LinkedIn](https://ma.linkedin.com/in/idrisslemnouni)
+[Flagship project](#flagship-project-agridata-haouz) · [Selected work](#selected-work) · [Background](#background) · [Activity](#github-activity) · [LinkedIn](https://www.linkedin.com/in/idrisslemnouni) · [Email](mailto:idrisslemnouni@gmail.com)
 
-## Technical Expertise
+## Flagship Project: AgriData Haouz
 
-- **Programming and analysis** · Python, R, SQL, Jupyter, pandas, NumPy, Matplotlib
-- **Machine learning and vision** · PyTorch, scikit-learn, XGBoost, CNNs, transfer learning, calibration, time-series backtesting
-- **Earth observation and GIS** · Sentinel-2, Rasterio/GDAL, spectral indices, QGIS, PostGIS, Leaflet
-- **Data engineering** · PySpark, Spark SQL, Parquet, HDFS, Airflow, Kafka, SQLite
-- **Research software and MLOps** · FastAPI, MLflow, Docker Compose, Quarto, Git and GitHub Actions
+<a href="https://github.com/idriss-lemnouni/AgriData-Haouz"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flagship/architecture-dark.svg">
+  <img src="assets/flagship/architecture-light.svg" width="100%" alt="AgriData Haouz architecture: simulated sensors stream through Kafka and Spark Structured Streaming into Cassandra, Valkey and TimescaleDB; satellite and reanalysis batches land in HDFS and are processed by Spark into TimescaleDB, Qdrant and HDFS gold; a Flask API serves the observatory pages.">
+</picture></a>
+
+A data platform for 100 agricultural parcels across Al Haouz province, Morocco. Simulated field sensors stream through a three-broker Kafka cluster into Spark Structured Streaming. Eight years of MODIS and VIIRS surface temperature, Sentinel-2 NDVI and ERA5-Land weather feed an HDFS lake, where Spark fits the geostatistical models for every month. A Flask and Leaflet observatory serves live readings, satellite series, similar-parcel search and monthly kriged maps.
+
+<table>
+<tr>
+<td width="56%" valign="top"><a href="https://github.com/idriss-lemnouni/AgriData-Haouz#screenshots"><img src="assets/flagship/observatory-kriged-maps.webp" width="100%" alt="AgriData Haouz observatory: map of Al Haouz with kriged October 2026 temperature, parcel markers and the ranked table of twelve kriging variants"></a></td>
+<td width="44%" valign="top">
+
+**Measured on one laptop, 10 December 2026**
+
+- **48.2 M** records ingested, above the 30 M target
+- **0 lost, 0 duplicated** of 180,000 messages with a Kafka broker stopped mid-production
+- **5,448** variogram models fitted by Spark in 15 minutes
+- **40×** faster queries on partitioned Parquet than on raw CSV
+- **102 of 102** HTTP acceptance checks on 29 routes
+
+<sub>Kafka · Spark · HDFS · Cassandra · TimescaleDB · PostGIS · Valkey · Qdrant · Flask · Leaflet · Docker Compose</sub>
+
+[Repository](https://github.com/idriss-lemnouni/AgriData-Haouz) · [Results and evidence](https://github.com/idriss-lemnouni/AgriData-Haouz#measured-results)
+
+</td>
+</tr>
+</table>
 
 ## Selected Work
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/idriss-lemnouni/plant-disease-detection/blob/f249834b8869335597fd6e9cbc59b1167715df6a/reports/figures/confusion-matrix.png"><img src="assets/projects/bean-leaf-benchmark.webp" width="100%" alt="Confusion matrix for MobileNet on the three bean-leaf classes"></a>
+<a href="https://github.com/idriss-lemnouni/plant-disease-detection"><img src="assets/projects/bean-leaf-benchmark.webp" width="100%" alt="Confusion matrix for MobileNet on the three bean-leaf classes"></a>
 <h3><a href="https://github.com/idriss-lemnouni/plant-disease-detection">Plant Disease Detection</a></h3>
 <p>Compared a compact CNN with MobileNetV3 transfer learning and calibrated probabilities on annotated Ugandan bean-leaf photos.</p>
 <p><strong>0.8775 macro-F1 vs. 0.6365</strong> for the compact CNN on the supplied 128-image test split. External farms were outside the evaluation.</p>
 <p><sub>PyTorch · MobileNetV3 · Grad-CAM · FastAPI</sub><br><a href="https://github.com/idriss-lemnouni/plant-disease-detection/blob/f249834b8869335597fd6e9cbc59b1167715df6a/reports/metrics.json">Evaluation results</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/idriss-lemnouni/satellite-crop-monitoring/blob/b622b0f1de61bab12ed5edbf08dd9d4ca4aa753f/reports/figures/ndvi-maps.png"><img src="assets/projects/sentinel-seasonal-maps.webp" width="100%" alt="NDVI maps for seven Sentinel-2 dates over the same Iowa landscape"></a>
+<a href="https://github.com/idriss-lemnouni/satellite-crop-monitoring"><img src="assets/projects/sentinel-seasonal-maps.webp" width="100%" alt="NDVI maps for seven Sentinel-2 dates over the same Iowa landscape"></a>
 <h3><a href="https://github.com/idriss-lemnouni/satellite-crop-monitoring">Satellite Crop Monitoring</a></h3>
 <p>Aligned seven Sentinel-2 scenes on a 20 m grid and compared vegetation and water indices across the Iowa growing season.</p>
 <p><strong>99.61% shared valid coverage</strong> across the study window after masking. The indices describe seasonal patterns at landscape scale.</p>
 <p><sub>Sentinel-2 · Rasterio/GDAL · NumPy · GeoTIFF</sub><br><a href="https://github.com/idriss-lemnouni/satellite-crop-monitoring/blob/b622b0f1de61bab12ed5edbf08dd9d4ca4aa753f/reports/scene-quality.json">Coverage audit</a></p>
 </td>
 </tr>
-</table>
-
-<table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/idriss-lemnouni/crop-yield-prediction/blob/6a59330c7743f68c27b239e70d774d62f4f1d099/reports/figures/model-comparison.png"><img src="assets/projects/county-yield-benchmark.webp" width="100%" alt="Validation and final-test RMSE for four county maize-yield models"></a>
-<h3><a href="https://github.com/idriss-lemnouni/crop-yield-prediction">Crop Yield Prediction</a></h3>
-<p>Benchmarked US county maize forecasts using weather and soil against historical baselines. On 2016–2018 data, XGBoost reached <strong>33.21 bu/acre RMSE</strong> versus 26.79 for the county trend.</p>
-<p><sub>XGBoost · scikit-learn · SHAP</sub><br><a href="https://github.com/idriss-lemnouni/crop-yield-prediction/blob/6a59330c7743f68c27b239e70d774d62f4f1d099/reports/metrics.json">Evaluation results</a></p>
+<a href="https://github.com/idriss-lemnouni/portfolio-drought-monitoring"><img src="assets/projects/tadla-drought-indices.webp" width="100%" alt="NDVI, NDMI and SAVI maps of the Tadla pilot grid at the date of the lowest NDMI anomaly"></a>
+<h3><a href="https://github.com/idriss-lemnouni/portfolio-drought-monitoring">Drought Monitoring, Tadla Plain</a></h3>
+<p>Mapped NDVI, NDMI and SAVI anomalies on 11,265 cropland cells in Morocco from 20 Sentinel-2 scenes, February to May, 2021–2025.</p>
+<p>A same-month reference <strong>cut NDMI error by 12.3%</strong> on held-out 2025 data, while NDVI gained nothing. No causal rainfall effect is claimed.</p>
+<p><sub>Sentinel-2 · Rasterio · ESA WorldCover · Streamlit</sub><br><a href="https://github.com/idriss-lemnouni/portfolio-drought-monitoring/blob/2664d662aa1f39be7f2f2ecb97f435d24cdbbf14/reports/metrics.json">Held-out metrics</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/idriss-lemnouni/nyc-trip-record-lakehouse/blob/686aa62b4c1635f149b0d0e2cfe9ab5ddb67b99f/figures/results/partition-pruning.png"><img src="assets/projects/spark-partition-pruning.webp" width="100%" alt="Candidate Parquet files and local query timings for flat and day-partitioned layouts"></a>
-<h3><a href="https://github.com/idriss-lemnouni/nyc-trip-record-lakehouse">NYC Trip Record Lakehouse</a></h3>
-<p>Built a Spark backfill for two official taxi snapshots with schema reconciliation and quality checks. Day partitioning cut candidate Parquet size <strong>from 112.44 MB to 1.85 MB</strong> for one tested query with identical aggregates.</p>
-<p><sub>PySpark · Spark SQL · HDFS · Airflow</sub><br><a href="https://github.com/idriss-lemnouni/nyc-trip-record-lakehouse/blob/686aa62b4c1635f149b0d0e2cfe9ab5ddb67b99f/reports/spark-metrics.json">Local benchmark</a></p>
+<a href="https://github.com/idriss-lemnouni/crop-yield-prediction"><img src="assets/projects/county-yield-benchmark.webp" width="100%" alt="Validation and final-test RMSE for four county maize-yield models"></a>
+<h3><a href="https://github.com/idriss-lemnouni/crop-yield-prediction">Crop Yield Prediction</a></h3>
+<p>Benchmarked US county maize forecasts from weather and soil against historical baselines, with a strictly chronological test.</p>
+<p>On 2016–2018, XGBoost reached <strong>33.21 bu/acre RMSE</strong> against 26.79 for the county trend. The simple baseline won, and the analysis reports it.</p>
+<p><sub>XGBoost · scikit-learn · SHAP</sub><br><a href="https://github.com/idriss-lemnouni/crop-yield-prediction/blob/6a59330c7743f68c27b239e70d774d62f4f1d099/reports/metrics.json">Evaluation results</a></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/idriss-lemnouni/broadbalk-longitudinal-trial-analysis/blob/bc666e7798f8804873a228ec0d44e03205ca494f/figures/results/grain-trajectories.png"><img src="assets/projects/broadbalk-grain-trajectories.webp" width="100%" alt="Historical grain yield trajectories for three fixed Broadbalk strips"></a>
-<h3><a href="https://github.com/idriss-lemnouni/broadbalk-longitudinal-trial-analysis">Broadbalk Wheat Trial</a></h3>
-<p>Reanalysed grain and straw yields across 74 historical seasons. GLS with AR(1) errors made little difference to OLS forecast error on the held-out 1915–1925 seasons.</p>
-<p><sub>R · nlme · Quarto</sub><br><a href="https://github.com/idriss-lemnouni/broadbalk-longitudinal-trial-analysis/blob/bc666e7798f8804873a228ec0d44e03205ca494f/reports/scores.csv">Held-out scores</a></p>
+<a href="https://github.com/idriss-lemnouni/nyc-trip-record-lakehouse"><img src="assets/projects/spark-partition-pruning.webp" width="100%" alt="Candidate Parquet files and local query timings for flat and day-partitioned layouts"></a>
+<h3><a href="https://github.com/idriss-lemnouni/nyc-trip-record-lakehouse">NYC Trip Record Lakehouse</a></h3>
+<p>Built a Spark pipeline for two official taxi snapshots with schema reconciliation, quality checks and an idempotent Airflow backfill.</p>
+<p>Day partitioning cut candidate Parquet <strong>from 112.44 MB to 1.85 MB</strong> for one tested query, with identical aggregates.</p>
+<p><sub>PySpark · Spark SQL · HDFS · Airflow</sub><br><a href="https://github.com/idriss-lemnouni/nyc-trip-record-lakehouse/blob/686aa62b4c1635f149b0d0e2cfe9ab5ddb67b99f/reports/spark-metrics.json">Local benchmark</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/idriss-lemnouni/agri-ml-platform/blob/54dfbec6cbdf6e46359523d34e6fa34bad979e46/reports/figures/permutation-importance.png"><img src="assets/projects/agri-ml-feature-importance.webp" width="100%" alt="Permutation importance for weather and shallow soil-moisture inputs"></a>
-<h3><a href="https://github.com/idriss-lemnouni/agri-ml-platform">Agri ML Release &amp; Monitoring</a></h3>
-<p>Packaged a shallow soil-moisture screening model with experiment tracking, a checksum-bound release and a local API. Replayed <strong>40 historical requests</strong> to exercise telemetry and input-shift diagnostics.</p>
+<a href="https://github.com/idriss-lemnouni/agri-ml-platform"><img src="assets/projects/agri-ml-feature-importance.webp" width="100%" alt="Permutation importance for weather and shallow soil-moisture inputs"></a>
+<h3><a href="https://github.com/idriss-lemnouni/agri-ml-platform">Agri ML Release and Monitoring</a></h3>
+<p>Packaged a shallow soil-moisture screening model with experiment tracking, a checksum-bound release and a validated local API.</p>
+<p>Replayed <strong>40 historical requests</strong> to exercise telemetry and input-shift diagnostics.</p>
 <p><sub>FastAPI · MLflow · SQLite · Docker</sub><br><a href="https://github.com/idriss-lemnouni/agri-ml-platform/blob/54dfbec6cbdf6e46359523d34e6fa34bad979e46/reports/replay-monitoring.json">Local replay report</a></p>
 </td>
 </tr>
 </table>
 
-## More Projects
+**More projects**
 
-- **AI & computer vision** · [Orchard fruit counting](https://github.com/idriss-lemnouni/orchard-fruit-counting-robustness), [crop parcel segmentation](https://github.com/idriss-lemnouni/parcel-crop-segmentation)
-- **Agricultural intelligence** · [Soil-moisture forecasting](https://github.com/idriss-lemnouni/agriculture-time-series), [crop water demand](https://github.com/idriss-lemnouni/crop-water-demand)
-- **Geospatial & Earth observation** · [WaPOR water productivity atlas](https://github.com/idriss-lemnouni/wapor-water-productivity-atlas), [Sentinel cloud-mask transfer](https://github.com/idriss-lemnouni/sentinel-cloud-mask-transfer-audit)
-- **Data engineering** · [Agricultural data quality](https://github.com/idriss-lemnouni/agri-data-quality), [river gauge event replay](https://github.com/idriss-lemnouni/river-gauge-event-replay)
-- **Scientific research** · [Soil carbon spatial transfer](https://github.com/idriss-lemnouni/soil-carbon-spatial-transfer), [stream nutrients survey inference](https://github.com/idriss-lemnouni/stream-nutrients-survey-inference)
-- **Applied analytics** · [Scientific evidence retrieval](https://github.com/idriss-lemnouni/scientific-evidence-retrieval-audit), [temporal transaction risk](https://github.com/idriss-lemnouni/temporal-transaction-risk-benchmark)
+- **Computer vision** · [orchard fruit counting](https://github.com/idriss-lemnouni/orchard-fruit-counting-robustness), [crop parcel segmentation](https://github.com/idriss-lemnouni/parcel-crop-segmentation), [potato leaf triage](https://github.com/idriss-lemnouni/portfolio-plant-disease-detection)
+- **Earth observation and GIS** · [WaPOR water productivity atlas](https://github.com/idriss-lemnouni/wapor-water-productivity-atlas), [Sentinel cloud-mask transfer](https://github.com/idriss-lemnouni/sentinel-cloud-mask-transfer-audit), [French parcel web map](https://github.com/idriss-lemnouni/portfolio-agricultural-webgis)
+- **Agricultural science** · [Broadbalk wheat trial](https://github.com/idriss-lemnouni/broadbalk-longitudinal-trial-analysis), [soil carbon spatial transfer](https://github.com/idriss-lemnouni/soil-carbon-spatial-transfer), [pollinator distribution models](https://github.com/idriss-lemnouni/portfolio-pollinator-modeling), [crop water demand](https://github.com/idriss-lemnouni/crop-water-demand)
+- **Data engineering** · [river gauge event replay](https://github.com/idriss-lemnouni/river-gauge-event-replay), [agricultural data quality](https://github.com/idriss-lemnouni/agri-data-quality), [agri-food trade warehouse](https://github.com/idriss-lemnouni/agrifood-trade-exposure-warehouse)
+- **Forecasting and applied ML** · [soil-moisture forecasting](https://github.com/idriss-lemnouni/agriculture-time-series), [grid load transfer](https://github.com/idriss-lemnouni/grid-load-transfer-benchmark), [credit risk calibration](https://github.com/idriss-lemnouni/portfolio-credit-risk), [scientific evidence retrieval](https://github.com/idriss-lemnouni/scientific-evidence-retrieval-audit)
 
-## How I Work
+## Technical Expertise
 
-- **Data integrity** · Record provenance and report gaps before joining or modelling.
-- **Reproducibility** · Pin inputs and keep scripts, tests and results together.
-- **Evaluation** · Hold out time periods or locations where appropriate and compare against simple baselines.
-- **Engineering** · Package useful workflows behind validated interfaces and exercise them with real inputs.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/stack-dark.svg">
+  <img src="assets/stack/stack-light.svg" width="100%" alt="Technology stack by pipeline stage. Acquire and map: Google Earth Engine, GDAL and Rasterio, QGIS, Leaflet. Stream and store: Apache Kafka, Hadoop HDFS, Cassandra, PostgreSQL and PostGIS, TimescaleDB, SQLite. Process: Apache Spark, pandas, NumPy, Apache Airflow. Model: PyTorch, scikit-learn, R with mgcv and nlme, MLflow, kriging and variograms. Serve and ship: FastAPI, Flask, Qdrant, Docker Compose, GitHub Actions. Languages: Python, R, SQL, JavaScript.">
+</picture>
+
+**How I work.** I record where data comes from and report gaps before joining or modelling. I hold out time periods or locations when the question demands it, and compare every model with a simple baseline. Scripts, tests and results stay together, including the results where the baseline wins.
 
 ## Background
 
-**Institut Agronomique et Vétérinaire Hassan II**, Rabat, Morocco · Final-year Agricultural Engineering student, Applied Data Science. Coursework and projects span statistical learning, deep learning, geospatial analysis, agricultural systems and data engineering.
+| Period | |
+| --- | --- |
+| 2026–2027 | **IAV Hassan II**, Rabat · Engineering programme, year 3: Data Science Applied to Agriculture. Degree expected in 2027. |
+| 2025–2026 | IAV Hassan II · Year 2: Data Science |
+| 2024–2025 | IAV Hassan II · Year 1: General Agronomy |
+| 2022–2024 | Preparatory classes, agronomy track |
+| July 2026 | **Data Science & Precision Irrigation intern, ARVUM.** Cleaned and analysed field and sensor data for a mandarin orchard (Afourer variety) to guide irrigation. |
+| Dec 2024 – Apr 2025 | Farm operations intern, El Aouamra, Larache. Crop management, pest and disease monitoring, cost and revenue analysis. |
 
-French · DELF B2 / English · C1 (self-assessed)
+Arabic (native) · French (B2, DELF) · English (C1)
 
-## Let's Connect
+## GitHub Activity
 
-[GitHub profile and contribution activity](https://github.com/idriss-lemnouni) · [LinkedIn](https://ma.linkedin.com/in/idrisslemnouni)
+<table>
+<tr>
+<td width="50%" valign="top"><img src="metrics/isocalendar.svg" width="100%" alt="Isometric calendar of public contributions over the last year, with streak and daily average"></td>
+<td width="50%" valign="top"><img src="metrics/languages.svg" width="100%" alt="Most used languages across public repositories, by code size"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="metrics/activity.svg" width="100%" alt="Recent commit habits by hour and weekday, with repository and community counts"></td>
+</tr>
+</table>
+
+<sub>Rendered every day by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> in <a href=".github/workflows/metrics.yml">GitHub Actions</a>. Language shares count code bytes and leave out notebooks and generated HTML, so they describe this account, not proficiency.</sub>
+
+## Contact
+
+Rabat, Morocco. Open to end-of-studies internships in data science, Earth observation and data engineering for agriculture and the environment.
+
+[LinkedIn](https://www.linkedin.com/in/idrisslemnouni) · [Email](mailto:idrisslemnouni@gmail.com) · [All repositories](https://github.com/idriss-lemnouni?tab=repositories)
