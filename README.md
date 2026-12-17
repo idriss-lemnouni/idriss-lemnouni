@@ -9,10 +9,10 @@ I'm a final-year agricultural engineering student at IAV Hassan II in Rabat, spe
 
 ## Flagship Project: AgriData Haouz
 
-<a href="https://github.com/idriss-lemnouni/AgriData-Haouz"><picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/flagship/architecture-dark.svg">
   <img src="assets/flagship/architecture-light.svg" width="100%" alt="AgriData Haouz architecture: simulated sensors stream through Kafka and Spark Structured Streaming into Cassandra, Valkey and TimescaleDB; satellite and reanalysis batches land in HDFS and are processed by Spark into TimescaleDB, Qdrant and HDFS gold; a Flask API serves the observatory pages.">
-</picture></a>
+</picture>
 
 A data platform for 100 agricultural parcels across Al Haouz province, Morocco. Simulated field sensors stream through a three-broker Kafka cluster into Spark Structured Streaming. Eight years of MODIS and VIIRS surface temperature, Sentinel-2 NDVI and ERA5-Land weather feed an HDFS lake, where Spark fits the geostatistical models for every month. A Flask and Leaflet observatory serves live readings, satellite series, similar-parcel search and monthly kriged maps.
 
