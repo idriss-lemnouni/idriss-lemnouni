@@ -125,14 +125,16 @@ Arabic (native) · French (B2, DELF) · English (C1)
 <table>
 <tr>
 <td width="50%" valign="top"><img src="metrics/isocalendar.svg" width="100%" alt="Isometric calendar of public contributions over the last year, with streak and daily average"></td>
-<td width="50%" valign="top"><img src="metrics/languages.svg" width="100%" alt="Public repository totals and most used languages by code size"></td>
-</tr>
-<tr>
-<td colspan="2"><img src="metrics/activity.svg" width="100%" alt="Recent public activity with contribution and community counts"></td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="metrics/languages-dark.svg">
+  <img src="metrics/languages-light.svg" width="100%" alt="Languages by bytes of code across public repositories, with the share of each">
+</picture>
+</td>
 </tr>
 </table>
 
-<sub>Rendered every day by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> in <a href=".github/workflows/metrics.yml">GitHub Actions</a>. Language shares count code bytes and leave out notebooks and generated HTML, so they describe this account, not proficiency.</sub>
+<sub>Updated every day by <a href=".github/workflows/metrics.yml">GitHub Actions</a>: the calendar with <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a>, the languages panel with <a href="scripts/languages.py">a short script</a> over the public API. Language shares count code bytes and leave out notebooks and markup, so they describe this account, not proficiency.</sub>
 
 ## Contact
 

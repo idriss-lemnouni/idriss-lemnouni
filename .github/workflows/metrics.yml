@@ -1,16 +1,18 @@
 name: GitHub metrics
 
-# Renders the activity images in metrics/ with lowlighter/metrics and commits them.
-# Add a personal access token as the METRICS_TOKEN repository secret (no scopes needed for public data;
-# enable "Include private contributions" in profile settings to count private work). Without it the
-# workflow falls back to the repository token, which can read public data only.
+# Renders the activity images in metrics/ and commits them.
+# - Contribution calendar: lowlighter/metrics. It reads the METRICS_TOKEN secret when present (a
+#   classic token with no scopes; it lets the calendar count private contributions if the profile
+#   setting allows it) and falls back to the repository token, which sees public contributions.
+# - Languages: scripts/languages.py over the public REST API, drawn in the README palette. The
+#   repository token is enough because every repository it reads is public.
 on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/metrics.yml"]
+    paths: [".github/workflows/metrics.yml", "scripts/languages.py"]
 
 permissions:
   contents: write
@@ -37,36 +39,23 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
 
-      - name: Repository totals and languages by code size
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update ${filename}"
-          filename: metrics/languages.svg
-          template: classic
-          base: repositories
-          config_timezone: Africa/Casablanca
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          plugin_languages_details: percentage
-          plugin_languages_limit: 8
-          plugin_languages_threshold: 2%
-          plugin_languages_ignored: html, css, jupyter notebook, tex
-          plugin_languages_skipped: idriss-lemnouni, idrisslemnouni-crypto
+      - name: Check out the profile
+        uses: actions/checkout@v4
 
-      - name: Recent activity
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update ${filename}"
-          filename: metrics/activity.svg
-          template: classic
-          base: activity, community
-          config_timezone: Africa/Casablanca
-          plugin_activity: yes
-          plugin_activity_limit: 6
-          plugin_activity_days: 30
-          plugin_activity_filter: push, pr, release, fork, repo
-          plugin_activity_visibility: public
+      - name: Languages panel
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/languages.py "${{ github.repository_owner }}"
+
+      - name: Commit the languages panel
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics/languages-light.svg metrics/languages-dark.svg
+          if git diff --cached --quiet; then
+            echo "Languages unchanged"
+          else
+            git commit -m "chore(metrics): update languages panel"
+            git pull --rebase --quiet origin main
+            git push origin HEAD:main
+          fi
