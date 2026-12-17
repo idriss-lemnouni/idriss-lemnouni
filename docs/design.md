@@ -26,7 +26,8 @@ Light and dark versions are separate files selected with `<picture>` and `prefer
 
 | File | Content | Source |
 | --- | --- | --- |
-| `assets/hero/hero-{light,dark}.svg` | Map-plate header | AgriData Haouz `rasters/temperature_estimee.tif`, `data/zone/zone_z6_utm29n.geojson`, `data/zone/parcelles_100.csv` |
+| `assets/header/header.svg` | Header card: dimensional monospace wordmark, ASCII portrait (80 × 56 characters, from a passport-format photo that is not stored here) in a reticle marked with Rabat's coordinates, four figures | Repository and contribution counts rewritten daily by `scripts/live_stats.py`; 48.2 M and 5,448 from AgriData Haouz `data/gold/` |
+| `assets/header/closing.svg` | Closing card with the internship line | Text only |
 | `assets/flagship/architecture-{light,dark}.svg` | System architecture | `docker-compose.yml`, `scripts/README.md`, `JOURNAL.md` |
 | `assets/flagship/observatory-kriged-maps.webp` | Observatory screenshot | `Livrables/captures/04_f12_octobre_2026.png`, resized |
 | `assets/stack/stack-{light,dark}.svg` | Tools by pipeline stage | Tools used in public repositories |
@@ -51,3 +52,7 @@ The calendar step reads `secrets.METRICS_TOKEN` when it exists and falls back to
 **Bio:** Agricultural engineering student at IAV Hassan II | Applied data science for crops, water and land
 
 **Pins, in order:** `AgriData-Haouz`, `plant-disease-detection`, `satellite-crop-monitoring`, `portfolio-drought-monitoring`, `nyc-trip-record-lakehouse`, `crop-yield-prediction`.
+
+## Night card, December 2026
+
+The header and closing cards follow a dark "night pass" palette, the same in both GitHub themes: page `#08111B`, card `#0B1724`, edge `#1B2B3B`, ink `#E6EEF2`, muted `#93A6B5`, faint `#5C7182`, accent `#8CCFB4`, wordmark depth `#12324A` → `#276884`. Type is IBM Plex Mono for the wordmark, labels and figures, IBM Plex Sans for the caption, embedded as subsets. Sections below are separated by a centred `✦ ─── ✦` rule. The plates further down keep their light and dark olive versions.

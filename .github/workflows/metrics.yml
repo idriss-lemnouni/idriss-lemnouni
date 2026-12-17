@@ -7,6 +7,7 @@ name: GitHub metrics
 #   scripts/recolor_calendar.py then writes light and dark copies in the README palette.
 # - Languages: scripts/languages.py over the public REST API, drawn in the README palette. The
 #   repository token is enough because every repository it reads is public.
+# - Header card: scripts/live_stats.py refreshes the repository and contribution counts.
 on:
   schedule:
     - cron: "17 4 * * *"
@@ -51,11 +52,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/languages.py "${{ github.repository_owner }}"
 
+      - name: Live figures in the header card
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/live_stats.py "${{ github.repository_owner }}"
+
       - name: Commit the themed images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add metrics/languages-light.svg metrics/languages-dark.svg metrics/isocalendar-light.svg metrics/isocalendar-dark.svg
+          git add metrics/languages-light.svg metrics/languages-dark.svg metrics/isocalendar-light.svg metrics/isocalendar-dark.svg assets/header/header.svg
           if git diff --cached --quiet; then
             echo "Images unchanged"
           else

@@ -1,13 +1,16 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
-  <img src="assets/hero/hero-light.svg" width="100%" alt="Idriss Lemnouni, agricultural engineering student in applied data science. Map of Al Haouz province with 100 monitored parcels over kriged October 2026 land surface temperature.">
-</picture>
+<img src="assets/header/header.svg" width="100%" alt="Idriss Lemnouni, agricultural engineering student and applied data scientist. ASCII portrait in a satellite-style reticle marked with the coordinates of Rabat, with public repositories, contributions over the last twelve months, 48.2 million records in the AgriData Haouz lake and 5,448 variograms fitted by Spark.">
+
+<p align="center">✦ ─────────────────────────────── ✦</p>
+
+## From field to model
 
 I'm a final-year agricultural engineering student at IAV Hassan II in Rabat, specializing in applied data science. I build data pipelines and models for crops, water and land: streaming sensor data through Kafka and Spark, processing Sentinel-2 and MODIS imagery, training and auditing computer vision and forecasting models, and mapping the results. My agronomy training decides how I split data, which baseline a model must beat, and what a result can support.
 
-[Flagship project](#flagship-project-agridata-haouz) · [Selected work](#selected-work) · [Background](#background) · [Activity](#github-activity) · [LinkedIn](https://www.linkedin.com/in/idrisslemnouni) · [Email](mailto:idrisslemnouni@gmail.com)
+[Flagship project](#flagship--agridata-haouz) · [Selected work](#selected-work) · [Background](#background) · [Activity](#momentum) · [LinkedIn](https://www.linkedin.com/in/idrisslemnouni) · [Email](mailto:idrisslemnouni@gmail.com)
 
-## Flagship Project: AgriData Haouz
+<p align="center">✦ ─────────────────────────────── ✦</p>
+
+## Flagship · AgriData Haouz
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/flagship/architecture-dark.svg">
@@ -37,7 +40,9 @@ A data platform for 100 agricultural parcels across Al Haouz province, Morocco. 
 </tr>
 </table>
 
-## Selected Work
+<p align="center">✦ ─────────────────────────────── ✦</p>
+
+## Selected work
 
 <table>
 <tr>
@@ -98,7 +103,9 @@ A data platform for 100 agricultural parcels across Al Haouz province, Morocco. 
 - **Data engineering** · [river gauge event replay](https://github.com/idriss-lemnouni/river-gauge-event-replay), [agricultural data quality](https://github.com/idriss-lemnouni/agri-data-quality), [agri-food trade warehouse](https://github.com/idriss-lemnouni/agrifood-trade-exposure-warehouse)
 - **Forecasting and applied ML** · [soil-moisture forecasting](https://github.com/idriss-lemnouni/agriculture-time-series), [grid load transfer](https://github.com/idriss-lemnouni/grid-load-transfer-benchmark), [credit risk calibration](https://github.com/idriss-lemnouni/portfolio-credit-risk), [scientific evidence retrieval](https://github.com/idriss-lemnouni/scientific-evidence-retrieval-audit)
 
-## Technical Expertise
+<p align="center">✦ ─────────────────────────────── ✦</p>
+
+## The toolkit, by pipeline stage
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack/stack-dark.svg">
@@ -106,6 +113,8 @@ A data platform for 100 agricultural parcels across Al Haouz province, Morocco. 
 </picture>
 
 **How I work.** I record where data comes from and report gaps before joining or modelling. I hold out time periods or locations when the question demands it, and compare every model with a simple baseline. Scripts, tests and results stay together, including the results where the baseline wins.
+
+<p align="center">✦ ─────────────────────────────── ✦</p>
 
 ## Background
 
@@ -120,7 +129,9 @@ A data platform for 100 agricultural parcels across Al Haouz province, Morocco. 
 
 Arabic (native) · French (B2, DELF) · English (C1)
 
-## GitHub Activity
+<p align="center">✦ ─────────────────────────────── ✦</p>
+
+## Momentum
 
 <table>
 <tr>
@@ -141,8 +152,8 @@ Arabic (native) · French (B2, DELF) · English (C1)
 
 <sub>Updated every day by <a href=".github/workflows/metrics.yml">GitHub Actions</a>: the calendar with <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a>, the languages panel with <a href="scripts/languages.py">a short script</a> over the public API. Language shares count code bytes and leave out notebooks and markup, so they describe this account, not proficiency.</sub>
 
-## Contact
+<p align="center">✦ ─────────────────────────────── ✦</p>
 
-Rabat, Morocco. Open to end-of-studies internships in data science, Earth observation and data engineering for agriculture and the environment.
+<img src="assets/header/closing.svg" width="100%" alt="Open to end-of-studies internships. Let's put field data to work: data science, Earth observation and data engineering for agriculture and the environment, based in Rabat.">
 
-[LinkedIn](https://www.linkedin.com/in/idrisslemnouni) · [Email](mailto:idrisslemnouni@gmail.com) · [All repositories](https://github.com/idriss-lemnouni?tab=repositories)
+<p align="center"><a href="https://www.linkedin.com/in/idrisslemnouni">LinkedIn</a> · <a href="mailto:idrisslemnouni@gmail.com">Email</a> · <a href="https://github.com/idriss-lemnouni?tab=repositories">All repositories</a></p>
