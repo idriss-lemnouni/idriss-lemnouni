@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="272" viewBox="0 0 480 272" role="img" aria-label="Languages by bytes of code across 47 public repositories">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="272" viewBox="0 0 480 272" role="img" aria-label="Languages by bytes of code across 48 public repositories">
 <text x="16" y="26" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" letter-spacing="1.2" fill="#7B8A83">LANGUAGES · BYTES OF CODE</text>
-<text x="16" y="48" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#17231F">47 public repositories, 6 languages</text>
-<rect x="16.00" y="60" width="399.35" height="8" fill="#4F6327"/>
-<rect x="416.85" y="60" width="22.68" height="8" fill="#2D5B86"/>
-<rect x="441.03" y="60" width="19.57" height="8" fill="#A6402B"/>
-<rect x="462.10" y="60" width="0.50" height="8" fill="#C08A3E"/>
-<rect x="462.98" y="60" width="0.50" height="8" fill="#6F9BB3"/>
+<text x="16" y="48" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#17231F">48 public repositories, 6 languages</text>
+<rect x="16.00" y="60" width="399.82" height="8" fill="#4F6327"/>
+<rect x="417.32" y="60" width="22.44" height="8" fill="#2D5B86"/>
+<rect x="441.26" y="60" width="19.36" height="8" fill="#A6402B"/>
+<rect x="462.12" y="60" width="0.50" height="8" fill="#C08A3E"/>
+<rect x="462.99" y="60" width="0.50" height="8" fill="#6F9BB3"/>
 <rect x="463.57" y="60" width="0.50" height="8" fill="#8A9A5B"/>
 <rect x="16" y="89" width="9" height="9" fill="#4F6327"/>
 <text x="34" y="98" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#17231F">Python</text>
 <rect x="180" y="92" width="230" height="3" fill="#E4E9E5"/>
 <rect x="180" y="92" width="230.00" height="3" fill="#4F6327"/>
-<text x="464" y="98" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#4C5C55">89.5%</text>
+<text x="464" y="98" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#4C5C55">89.6%</text>
 <rect x="16" y="113" width="9" height="9" fill="#2D5B86"/>
 <text x="34" y="122" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#17231F">JavaScript</text>
 <rect x="180" y="116" width="230" height="3" fill="#E4E9E5"/>
-<rect x="180" y="116" width="13.87" height="3" fill="#2D5B86"/>
-<text x="464" y="122" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#4C5C55">5.4%</text>
+<rect x="180" y="116" width="13.72" height="3" fill="#2D5B86"/>
+<text x="464" y="122" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#4C5C55">5.3%</text>
 <rect x="16" y="137" width="9" height="9" fill="#A6402B"/>
 <text x="34" y="146" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#17231F">R</text>
 <rect x="180" y="140" width="230" height="3" fill="#E4E9E5"/>
-<rect x="180" y="140" width="12.09" height="3" fill="#A6402B"/>
+<rect x="180" y="140" width="11.96" height="3" fill="#A6402B"/>
 <text x="464" y="146" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#4C5C55">4.7%</text>
 <rect x="16" y="161" width="9" height="9" fill="#C08A3E"/>
 <text x="34" y="170" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#17231F">Dockerfile</text>
@@ -35,8 +35,8 @@
 <rect x="16" y="209" width="9" height="9" fill="#8A9A5B"/>
 <text x="34" y="218" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#17231F">Shell</text>
 <rect x="180" y="212" width="230" height="3" fill="#E4E9E5"/>
-<rect x="180" y="212" width="0.25" height="3" fill="#8A9A5B"/>
+<rect x="180" y="212" width="0.24" height="3" fill="#8A9A5B"/>
 <text x="464" y="218" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#4C5C55">0.1%</text>
 <line x1="16" y1="240" x2="464" y2="240" stroke="#C3CDC7" stroke-width="1"/>
-<text x="16" y="256" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="#7B8A83">Forks, notebooks and markup excluded · updated 2026-12-20</text>
+<text x="16" y="256" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="#7B8A83">Forks, notebooks and markup excluded · updated 2026-12-21</text>
 </svg>
