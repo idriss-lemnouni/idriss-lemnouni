@@ -102,7 +102,7 @@
 <text x="88" y="550" class="m v" font-size="30" fill="#E6EEF2"><tspan id="stat-repos">51</tspan></text>
 <text x="366" y="508" class="m" font-size="10" letter-spacing="1.6" fill="#5C7182">CONTRIBUTIONS · 12 MONTHS</text>
 <circle cx="614" cy="504.5" r="2.5" fill="none" stroke="#8CCFB4" stroke-opacity="0.6"/>
-<text x="366" y="550" class="m v" font-size="30" fill="#E6EEF2"><tspan id="stat-contrib">353</tspan></text>
+<text x="366" y="550" class="m v" font-size="30" fill="#E6EEF2"><tspan id="stat-contrib">409</tspan></text>
 <text x="644" y="508" class="m" font-size="10" letter-spacing="1.6" fill="#5C7182">RECORDS IN THE FLAGSHIP LAKE</text>
 <circle cx="892" cy="504.5" r="2.5" fill="none" stroke="#8CCFB4" stroke-opacity="0.6"/>
 <text x="644" y="550" class="m v" font-size="30" fill="#E6EEF2"><tspan>48.2 M</tspan></text>
